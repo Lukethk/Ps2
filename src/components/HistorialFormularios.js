@@ -12,64 +12,34 @@ import {
 const HistorialFormularios = () => {
   const [formularios, setFormularios] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('todos');
 
-
-  const mockData = [
-    {
-      id: 1,
-      fecha: '2025-01-15',
-      departamento: 'Bomberos Central',
-      solicitante: 'Juan Pérez',
-      tipo: 'Equipamiento',
-      estado: 'Aprobado',
-      descripcion: 'Solicitud de nuevos cascos de seguridad'
-    },
-    {
-      id: 2,
-      fecha: '2025-01-14',
-      departamento: 'Bomberos Norte',
-      solicitante: 'María González',
-      tipo: 'Infraestructura',
-      estado: 'En Revisión',
-      descripcion: 'Reparación de sistema de alarmas'
-    },
-    {
-      id: 3,
-      fecha: '2025-01-13',
-      departamento: 'Bomberos Sur',
-      solicitante: 'Carlos Rodríguez',
-      tipo: 'Vehículos',
-      estado: 'Pendiente',
-      descripcion: 'Mantenimiento preventivo de camiones'
-    },
-    {
-      id: 4,
-      fecha: '2025-01-12',
-      departamento: 'Bomberos Este',
-      solicitante: 'Ana López',
-      tipo: 'Capacitación',
-      estado: 'Aprobado',
-      descripcion: 'Curso de rescate en altura'
-    },
-    {
-      id: 5,
-      fecha: '2025-01-11',
-      departamento: 'Bomberos Oeste',
-      solicitante: 'Roberto Silva',
-      tipo: 'Equipamiento',
-      estado: 'Rechazado',
-      descripcion: 'Compra de extintores adicionales'
-    }
-  ];
-
   useEffect(() => {
-    setTimeout(() => {
-      setFormularios(mockData);
-      setLoading(false);
-    }, 1000);
+    fetchFormularios();
   }, []);
+
+  const fetchFormularios = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      const response = await fetch('/api/formularios/historial');
+      
+      if (!response.ok) {
+        throw new Error('Error al cargar los formularios');
+      }
+      
+      const data = await response.json();
+      setFormularios(data);
+    } catch (err) {
+      setError(err.message);
+      setFormularios([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const getStatusColor = (estado) => {
     switch (estado) {
@@ -100,6 +70,26 @@ const HistorialFormularios = () => {
     return (
       <div className="flex items-center justify-center min-h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="text-center py-12">
+        <DocumentTextIcon className="w-12 h-12 text-red-400 mx-auto mb-4" />
+        <h3 className="text-lg font-medium text-gray-900 mb-2">
+          Error al cargar los formularios
+        </h3>
+        <p className="text-gray-500 mb-4">
+          {error}
+        </p>
+        <button 
+          onClick={fetchFormularios}
+          className="btn-primary"
+        >
+          Reintentar
+        </button>
       </div>
     );
   }
@@ -237,7 +227,10 @@ const HistorialFormularios = () => {
               No se encontraron formularios
             </h3>
             <p className="text-gray-500">
-              No hay formularios que coincidan con los criterios de búsqueda.
+              {formularios.length === 0 
+                ? 'No hay formularios registrados en el sistema.'
+                : 'No hay formularios que coincidan con los criterios de búsqueda.'
+              }
             </p>
           </div>
         )}
