@@ -2,43 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   DocumentTextIcon, 
-  ClockIcon, 
-  ShieldCheckIcon,
-  UserGroupIcon,
-  ChartBarIcon
+  ClockIcon
 } from '@heroicons/react/24/outline';
 
 const Home = () => {
-  const features = [
-    {
-      icon: DocumentTextIcon,
-      title: 'Formulario Digital',
-      description: 'Complete el formulario de necesidades de manera digital y eficiente.'
-    },
-    {
-      icon: ClockIcon,
-      title: 'Historial Completo',
-      description: 'Acceda al historial de todos los formularios enviados anteriormente.'
-    },
-    {
-      icon: ShieldCheckIcon,
-      title: 'Datos Seguros',
-      description: 'Sus datos están protegidos con las mejores medidas de seguridad.'
-    },
-    {
-      icon: UserGroupIcon,
-      title: 'Gestión Centralizada',
-      description: 'Sistema centralizado para la gestión de necesidades del cuerpo de bomberos.'
-    }
-  ];
-
-  const stats = [
-    { label: 'Formularios Enviados', value: '1,234', icon: DocumentTextIcon },
-    { label: 'Departamentos Activos', value: '45', icon: UserGroupIcon },
-    { label: 'Tiempo Promedio', value: '5 min', icon: ClockIcon },
-    { label: 'Satisfacción', value: '98%', icon: ChartBarIcon }
-  ];
-
   return (
     <div className="space-y-16">
 
@@ -78,61 +45,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-
-      <section className="py-12 bg-white rounded-xl shadow-sm">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
-                <div key={index} className="text-center">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-6 h-6 text-primary-600" />
-                  </div>
-                  <div className="text-3xl font-bold text-gray-900 mb-2">{stat.value}</div>
-                  <div className="text-sm text-gray-600">{stat.label}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Características Principales
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Nuestro sistema ofrece herramientas avanzadas para la gestión eficiente 
-              de las necesidades del cuerpo de bomberos.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <div key={index} className="card hover:shadow-lg transition-shadow duration-300">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-primary-600" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    {feature.title}
-                  </h3>
-                  <p className="text-gray-600">
-                    {feature.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
 
       <section className="bg-gradient-to-r from-primary-600 to-primary-700 rounded-xl p-8 md:p-12">
         <div className="text-center">
